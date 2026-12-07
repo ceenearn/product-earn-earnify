@@ -27,8 +27,8 @@ Server builds publish to both their own private repository and the public channe
 | --- | --- | --- |
 | `src/server` | `ceenearn/product-earn-earnify-panel` | `ceen` |
 | `src/app` | `ceenearn/product-earn-earnify-app` | `ceen` |
-| `backup` | `ceenearn/product-earn-earnify-backup` | `main` |
-| `business` | `ceenearn/product-earn-earnify-business` | `main` |
+| `backup` | `ceenearn/product-earn-earnify-backup` | `ceen` |
+| `business` | `ceenearn/product-earn-earnify-business` | `ceen` |
 
 Submodules record repository URLs and exact commit IDs. Their contents remain in the private repositories. Cloning them requires a GitHub account with access to all referenced repositories and an SSH key configured for GitHub.
 
