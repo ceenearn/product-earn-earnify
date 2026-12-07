@@ -10,3 +10,7 @@
 	path = backup
 	url = git@github.com:ceenearn/product-earn-earnify-backup.git
 	branch = main
+[submodule "business"]
+	path = business
+	url = git@github.com:ceenearn/product-earn-earnify-business.git
+	branch = main

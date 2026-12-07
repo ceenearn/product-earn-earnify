@@ -1,6 +1,6 @@
 # FayWork Workspace
 
-This repository hosts app release assets and references the private FayWork source and backup repositories through Git submodules.
+This repository hosts app release assets and references the private FayWork source, backup, and business repositories through Git submodules.
 
 ## Install on a Server
 
@@ -28,8 +28,9 @@ Server builds publish to both their own private repository and the public channe
 | `src/server` | `ceenearn/product-earn-earnify-panel` | `ceen` |
 | `src/app` | `ceenearn/product-earn-earnify-app` | `ceen` |
 | `backup` | `ceenearn/product-earn-earnify-backup` | `main` |
+| `business` | `ceenearn/product-earn-earnify-business` | `main` |
 
-Submodules record repository URLs and exact commit IDs. Their contents remain in the private repositories. Cloning them requires a GitHub account with access to all three repositories and an SSH key configured for GitHub.
+Submodules record repository URLs and exact commit IDs. Their contents remain in the private repositories. Cloning them requires a GitHub account with access to all referenced repositories and an SSH key configured for GitHub.
 
 ## Clone
 
@@ -48,8 +49,8 @@ git submodule update --init --recursive
 With clean submodule working trees, fetch the latest commits from their configured tracking branches:
 
 ```bash
-git submodule update --remote src/server src/app backup
-git add src/server src/app backup
+git submodule update --remote src/server src/app backup business
+git add src/server src/app backup business
 git commit -m "chore: update submodule references"
 ```
 
