@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earnify Pro – Full Installation & Integration Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --bg-card: #020617;
+      --border-subtle: rgba(148, 163, 184, 0.15);
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.12);
+      --accent-strong: #4f46e5;
+      --accent-text: #e5e7eb;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --text-strong: #f9fafb;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warning: #f97316;
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.8);
+      --radius-lg: 18px;
+      --radius-full: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #0f172a 0, #020617 55%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: 24px;
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    header {
+      grid-column: 1 / -1;
+      margin-bottom: 4px;
+    }
+
+    .hero {
+      position: relative;
+      padding: 20px 24px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 55%), radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.18), transparent 55%), rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 10% 20%, rgba(129, 140, 248, 0.22) 0, transparent 35%), radial-gradient(circle at 80% 0%, rgba(244, 114, 182, 0.24) 0, transparent 40%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 32px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-main {
+      max-width: 640px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--accent-text);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+    }
+
+    .hero-title {
+      margin: 10px 0 4px;
+      font-size: clamp(26px, 2.2vw + 18px, 34px);
+      line-height: 1.15;
+      color: var(--text-strong);
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 560px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hero-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.78);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      min-width: 220px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .hero-stat-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .hero-stat-value {
+      font-size: 13px;
+      color: var(--accent-text);
+    }
+
+    .hero-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-callout strong {
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    nav {
+      position: sticky;
+      top: 16px;
+      align-self: flex-start;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      padding: 16px 14px 18px;
+      max-height: calc(100vh - 48px);
+      overflow: hidden auto;
+    }
+
+    .nav-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .nav-section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin: 14px 8px 6px;
+    }
+
+    .nav-section-label:first-of-type {
+      margin-top: 4px;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-item {
+      margin-bottom: 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      transition: all 0.16s ease-out;
+      border: 1px solid transparent;
+    }
+
+    .nav-link span.nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.55);
+    }
+
+    .nav-link:hover {
+      color: var(--accent-text);
+      border-color: rgba(129, 140, 248, 0.4);
+      background: rgba(15, 23, 42, 0.96);
+      transform: translateX(2px);
+    }
+
+    .nav-link.active {
+      color: var(--accent-text);
+      background: rgba(79, 70, 229, 0.18);
+      border-color: rgba(129, 140, 248, 0.8);
+    }
+
+    .nav-link.active span.nav-dot {
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.35);
+    }
+
+    main {
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 22px 24px;
+      overflow: hidden auto;
+      max-height: calc(100vh - 88px);
+    }
+
+    section {
+      padding: 12px 0 18px;
+      border-bottom: 1px solid rgba(30, 64, 175, 0.32);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 18px 0 6px;
+      font-size: 15px;
+      color: var(--accent-text);
+    }
+
+    p {
+      margin: 6px 0 10px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin: 2px 0 2px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    li strong {
+      color: var(--accent-text);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text-muted);
+    }
+
+    .badge-pill {
+      border-radius: 999px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.7);
+    }
+
+    .badge-success {
+      border-color: rgba(34, 197, 94, 0.3);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.12);
+    }
+
+    .badge-danger {
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+      background: rgba(248, 113, 113, 0.14);
+    }
+
+    .badge-warning {
+      border-color: rgba(251, 146, 60, 0.4);
+      color: #fed7aa;
+      background: rgba(251, 146, 60, 0.14);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 14px;
+      margin-top: 10px;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.1), transparent 55%), rgba(15, 23, 42, 0.96);
+      padding: 10px 12px 10px;
+    }
+
+    .card h3 {
+      margin-top: 2px;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .card p {
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .card ul {
+      margin-left: 16px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 8px;
+      padding: 1px 5px;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      color: #e0f2fe;
+    }
+
+    pre {
+      margin: 8px 0 10px;
+      padding: 10px 12px;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+      border-radius: 12px;
+      border: 1px solid rgba(30, 64, 175, 0.5);
+      overflow-x: auto;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.85);
+    }
+
+    pre code {
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: #e5e7eb;
+    }
+
+    .step-list {
+      counter-reset: steps;
+      list-style: none;
+      margin: 10px 0 6px;
+      padding: 0;
+    }
+
+    .step-list li {
+      position: relative;
+      margin: 0 0 8px;
+      padding-left: 26px;
+    }
+
+    .step-list li::before {
+      counter-increment: steps;
+      content: counter(steps);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4f46e5, #a855f7);
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3);
+    }
+
+    .note {
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.96);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 8px 0 4px;
+    }
+
+    .note strong {
+      color: var(--accent-text);
+    }
+
+    .inline-link {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto 16px;
+      padding: 0 16px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-inner {
+        align-items: flex-start;
+      }
+
+      .hero-meta {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      nav {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 10px 10px 10px;
+        border-radius: 18px;
+        margin-bottom: 4px;
+      }
+
+      .nav-title,
+      .nav-section-label {
+        display: none;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .nav-item {
+        margin: 0;
+      }
+
+      .nav-link {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+
+      main {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="hero">
+        <div class="hero-inner">
+          <div class="hero-main">
+            <div class="hero-pill">
+              <span class="hero-pill-dot"></span>
+              <span>Earnify Pro – Installation & Integration Guide</span>
+            </div>
+            <h1 class="hero-title">End‑to‑end installation, from zero to production.</h1>
+            <p class="hero-subtitle">
+              This guide explains how to install and configure the Laravel Admin Server and the Flutter App
+              from a fresh environment to a production‑ready setup. Every step is written so that even a
+              complete beginner can follow it confidently.
+            </p>
+            <div class="hero-badges">
+              <span class="hero-badge">Stack: Laravel 12 (admin_server) + Flutter App</span>
+              <span class="hero-badge">Audience: Beginner friendly, production focused</span>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-stats">
+              <div class="hero-stat-label">Target Environment</div>
+              <div class="hero-stat-value">Shared Hosting, VPS, Localhost</div>
+            </div>
+            <div class="hero-callout">
+              <span class="badge-dot" style="background: linear-gradient(135deg,#22c55e,#4ade80); box-shadow:0 0 0 4px rgba(34,197,94,0.25);"></span>
+              <span><strong>Tip:</strong> Scroll through this documentation in order and follow each step carefully.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <div class="nav-title">Contents</div>
+
+      <div class="nav-section-label">Overview</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link active" href="#introduction"><span class="nav-dot"></span>Introduction</a></li>
+        <li class="nav-item"><a class="nav-link" href="#requirements"><span class="nav-dot"></span>System Requirements</a></li>
+        <li class="nav-item"><a class="nav-link" href="#architecture"><span class="nav-dot"></span>Project Structure</a></li>
+      </ul>
+
+      <div class="nav-section-label">Backend (Admin Panel)</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="#backend-prepare"><span class="nav-dot"></span>Step 1 – Prepare Server</a></li>
+        <li class="nav-item"><a class="nav-link" href="#backend-install"><span class="nav-dot"></span>Step 2 – Install admin_server</a></li>
+        <li class="nav-item"><a class="nav-link" href="#backend-env"><span class="nav-dot"></span>Step 3 – Configure .env</a></li>
+        <li class="nav-item"><a class="nav-link" href="#backend-migrate"><span class="nav-dot"></span>Step 4 – Migrate & Seed</a></li>
+        <li class="nav-item"><a class="nav-link" href="#backend-login"><span class="nav-dot"></span>Step 5 – Login & Roles</a></li>
+      </ul>
+
+      <div class="nav-section-label">License System</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="#license-concept"><span class="nav-dot"></span>Concept</a></li>
+        <li class="nav-item"><a class="nav-link" href="#license-verify-backend"><span class="nav-dot"></span>Verify in Admin Panel</a></li>
+        <li class="nav-item"><a class="nav-link" href="#license-api-app"><span class="nav-dot"></span>How App Verifies License</a></li>
+      </ul>
+
+      <div class="nav-section-label">Flutter App</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="#app-setup"><span class="nav-dot"></span>Step 1 – Install Dependencies</a></li>
+        <li class="nav-item"><a class="nav-link" href="#app-config"><span class="nav-dot"></span>Step 2 – Configure API & Support URLs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#app-run"><span class="nav-dot"></span>Step 3 – Run & Build App</a></li>
+      </ul>
+
+      <div class="nav-section-label">Support</div>
+      <ul class="nav-list">
+        <li class="nav-item"><a class="nav-link" href="#troubleshooting"><span class="nav-dot"></span>Troubleshooting</a></li>
+        <li class="nav-item"><a class="nav-link" href="#checklist"><span class="nav-dot"></span>Final Checklist</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section id="introduction">
+        <h2>Introduction</h2>
+        <p>
+          Earnify Pro is a complete earning solution built on top of a Laravel Admin Server (API)
+          and a modern Flutter mobile application. This documentation focuses on those two parts only:
+          the Admin Server and the Flutter App.
+        </p>
+        <p>
+          The goal is to take you from an empty server and a fresh Flutter environment to a fully
+          working system with:
+        </p>
+        <div class="badge-row">
+          <span class="badge badge-success">Beginner Friendly</span>
+          <span class="badge">Laravel 12 Admin Server</span>
+          <span class="badge">Flutter Multi‑Platform App</span>
+          <span class="badge">Integrated License System</span>
+        </div>
+        <p>
+          The overall flow of the guide is:
+        </p>
+        <ol class="step-list">
+          <li>Prepare your server and development environment.</li>
+          <li>Install and configure the <code>admin_server</code> (Admin Panel + API).</li>
+          <li>Verify the license and activate the backend.</li>
+          <li>Configure the Flutter App to talk to the Admin Server.</li>
+        </ol>
+      </section>
+
+      <section id="requirements">
+        <h2>System Requirements</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Backend Server (admin_server)</h3>
+            <ul>
+              <li><strong>PHP:</strong> 8.2 or higher (Laravel 12 as per composer.json)</li>
+              <li><strong>Extensions:</strong> OpenSSL, PDO, Mbstring, Tokenizer, JSON, cURL, Fileinfo</li>
+              <li><strong>Database:</strong> MySQL 5.7+ or MariaDB compatible</li>
+              <li><strong>Composer:</strong> Latest stable version</li>
+              <li><strong>Node & NPM:</strong> Optional, only needed if you re‑build frontend assets</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Flutter Development Machine</h3>
+            <ul>
+              <li><strong>Flutter SDK:</strong> Latest stable channel</li>
+              <li><strong>Android Studio / VS Code:</strong> With Flutter & Dart plugins</li>
+              <li><strong>Android SDK:</strong> For building APK/AAB</li>
+              <li><strong>Xcode (optional):</strong> For iOS builds (macOS only)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note">
+          <strong>Practical tip:</strong> For local testing you can use XAMPP/WAMP and run Laravel
+          there. For production, a VPS or high‑quality PHP hosting is strongly recommended for better
+          performance and stability.
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>Project Structure Overview</h2>
+        <p>
+          Inside the project root there are two main application directories relevant for this guide:
+        </p>
+        <ul>
+          <li><code>admin_server</code> – Laravel 12 Admin Panel and REST API.</li>
+          <li><code>Flutter App</code> – User‑facing mobile application (Android/iOS/Web).</li>
+        </ul>
+        <p>
+          The Flutter App communicates directly with the public API endpoints exposed by
+          <code>admin_server</code>. The integrated license system ensures that the backend is
+          properly activated before the app can function in production.
+        </p>
+      </section>
+
+      <section id="backend-prepare">
+        <h2>Step 1 – Prepare Backend Server</h2>
+        <h3>1.1. Code upload</h3>
+        <ul class="step-list">
+          <li>Create a folder on your server, for example <code>/var/www/earnifypro</code> (VPS) or a directory under your hosting account.</li>
+          <li>Upload the project zip and extract it so that the <code>admin_server</code> directory lives inside that path.</li>
+        </ul>
+
+        <h3>1.2. Create database</h3>
+        <ul class="step-list">
+          <li>Open your MySQL client (phpMyAdmin, Adminer, CLI, etc.).</li>
+          <li>Create a new database, for example <code>earnify_admin</code>.</li>
+          <li>Create a database user with a strong password and note down the credentials (they will be used in <code>.env</code>).</li>
+        </ul>
+      </section>
+
+      <section id="backend-install">
+        <h2>Step 2 – Install <code>admin_server</code></h2>
+        <p>
+          The Laravel Admin Server lives in the <code>admin_server</code> directory. On your local
+          machine it might be at:
+          <code>c:\Users\10mbb\Desktop\new earning app\admin_server</code>. On the server you will
+          work inside the deployed <code>admin_server</code> folder.
+        </p>
+
+        <h3>2.1. Composer dependencies install</h3>
+        <pre><code>cd admin_server
+composer install --no-dev --optimize-autoloader</code></pre>
+        <p>
+          This installs Laravel 12 and all required backend and licensing dependencies.
+        </p>
+
+        <h3>2.2. Environment file prepare</h3>
+        <pre><code>cp .env.example .env</code></pre>
+        <p>
+          On Windows or shared hosting you can simply copy <code>.env.example</code> and rename the
+          copy to <code>.env</code>.
+        </p>
+
+        <h3>2.3. Application key generate</h3>
+        <pre><code>php artisan key:generate</code></pre>
+        <p>
+          This generates the application key used for secure sessions and encryption.
+        </p>
+      </section>
+
+      <section id="backend-env">
+        <h2>Step 3 – Configure .env (Database, URL, Mail)</h2>
+        <p>
+          Open <code>admin_server/.env</code> and make sure at least the following values are set correctly:
+        </p>
+        <pre><code>APP_NAME="Earnify Pro Admin"
+APP_ENV=production
+APP_KEY=base64:...
+APP_DEBUG=false
+APP_URL=https://your-admin-domain.com
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=earnify_admin
+DB_USERNAME=your_db_username
+DB_PASSWORD=your_db_password</code></pre>
+        <div class="note">
+          <strong>Important:</strong> For local testing use something like
+          <code>APP_URL=http://127.0.0.1:8000</code> or whichever host/port you run
+          <code>php artisan serve</code> on.
+        </div>
+        <p>
+          If you want to send e‑mails (password reset, notifications, etc.), also configure the
+          <code>MAIL_*</code> values in this file.
+        </p>
+      </section>
+
+      <section id="backend-migrate">
+        <h2>Step 4 – Run Migrations & Seeders</h2>
+        <p>
+          Laravel migrations and seeders are used to create the database schema and insert the initial
+          demo data.
+        </p>
+        <h3>4.1. Run migrations</h3>
+        <pre><code>php artisan migrate --force</code></pre>
+        <p>
+          This step creates all necessary tables such as <code>admins</code>, <code>roles</code>, <code>users</code>, and <code>app_licenses</code>.
+        </p>
+
+        <h3>4.2. Seed admin and demo data</h3>
+        <pre><code>php artisan db:seed --force</code></pre>
+        <p>
+          The most relevant seeders under <code>database/seeders</code> are:
+        </p>
+        <ul>
+          <li><code>AdminSeeder</code> – Creates the super admin and additional admin users.</li>
+          <li><code>GameSeeder</code>, <code>VideoTaskSeeder</code>, <code>QuizSeeder</code>, <code>BoosterSeeder</code>, etc. – Prepares demo content.</li>
+        </ul>
+
+        <div class="note">
+          <strong>Tip:</strong> If you see errors, first verify that the database is empty and that
+          your PHP version is 8.2 or higher. Copy the error message and compare it with the
+          troubleshooting section below.
+        </div>
+      </section>
+
+      <section id="backend-login">
+        <h2>Step 5 – Serve Application & Login</h2>
+        <h3>5.1. Local development server</h3>
+        <pre><code>php artisan serve --port=8000</code></pre>
+        <p>
+          Then open the following URLs in a browser:
+        </p>
+        <ul>
+          <li><code>http://127.0.0.1:8000</code> – Root URL (redirect to admin dashboard if logged in).</li>
+          <li><code>http://127.0.0.1:8000/admin/login</code> – Admin login page.</li>
+        </ul>
+
+        <h3>5.2. Admin login and roles</h3>
+        <p>
+          After seeding, at least one admin account will exist. In production you should configure
+          your own credentials, but locally you can use the credentials defined in
+          <code>AdminSeeder</code>.
+        </p>
+        <ul>
+          <li>Admin panel login URL: <code>/admin/login</code></li>
+          <li>Check the email and password defined inside <code>AdminSeeder</code>.</li>
+        </ul>
+        <p>
+          After logging in you will have access to:
+        </p>
+        <ul>
+          <li><strong>Dashboard:</strong> Overall stats and quick links.</li>
+          <li><strong>Staff & Roles:</strong> Create new staff accounts and assign permissions.</li>
+          <li><strong>Settings:</strong> App configuration, withdrawal, ads, and other core options.</li>
+        </ul>
+      </section>
+
+      <section id="license-concept">
+        <h2>License System – Concept</h2>
+        <p>
+          In Earnify Pro the license system connects two layers:
+        </p>
+        <ul>
+          <li><strong>License Provider:</strong> External system or marketplace where your purchase and license key are managed (not covered in this document).</li>
+          <li><strong>Admin Panel (<code>admin_server</code>):</strong> Verifies the license and stores it locally.</li>
+        </ul>
+        <p>
+          License related core files:
+        </p>
+        <ul>
+          <li>Backend model: <code>admin_server/app/Models/AppLicense.php</code></li>
+          <li>Backend controller: <code>admin_server/app/Http/Controllers/Admin/LicenseController.php</code></li>
+          <li>API endpoints: <code>admin_server/routes/api.php</code> – <code>/api/verify-license</code></li>
+          <li>Middleware: <code>admin_server/bootstrap/app.php</code> – <code>CheckLicense</code> web middleware</li>
+        </ul>
+        <p>
+          If the license key issued by the license provider is not verified with the backend,
+          both the admin panel and the Flutter app will remain restricted.
+        </p>
+      </section>
+
+      <section id="license-verify-backend">
+        <h2>License Verification – In the Admin Panel</h2>
+        <h3>6.1. Get your license key</h3>
+        <ul class="step-list">
+          <li>Log in to the purchase/license portal provided by the script author.</li>
+          <li>Open the license section for your purchased item and copy your unique <strong>license key</strong>.</li>
+        </ul>
+
+        <h3>6.2. Submit the license inside the backend</h3>
+        <p>
+          When you first run the admin server it may show a license installation screen or restrict access
+          until the license is verified. The verification process is:
+        </p>
+        <ol class="step-list">
+          <li>Open your admin server URL in the browser, for example: <code>https://your-admin-domain.com</code>.</li>
+          <li>If an automatic install screen appears, paste the license key there.</li>
+          <li>If not, log in to the admin panel and open the <strong>License</strong> page:
+            <code>/admin/license</code>.</li>
+          <li>Paste your license key into the form and click the verify button.</li>
+        </ol>
+        <p>
+          <code>Admin\LicenseController::verify</code> internally calls the remote license verification API:
+        </p>
+        <ul>
+          <li>It sends the license key and current domain.</li>
+          <li>If valid, it saves a record in the <code>app_licenses</code> table.</li>
+          <li>It updates the <code>LICENSE_KEY</code> value in the <code>.env</code> file for future compatibility.</li>
+        </ul>
+        <div class="note">
+          <strong>Checklist:</strong> Open the License menu – if the card shows the license key, type,
+          and verified date, your backend is successfully licensed.
+        </div>
+      </section>
+
+      <section id="license-api-app">
+        <h2>How Flutter App Verifies License</h2>
+        <p>
+          The Flutter app calls the backend API to check the license status. Important points:
+        </p>
+        <ul>
+          <li>Backend public API route: <code>POST /api/verify-license</code> (see <code>admin_server/routes/api.php</code>).</li>
+          <li>Controller: <code>Admin\LicenseController::apiVerify</code> – reads status from the <code>AppLicense</code> table.</li>
+          <li>If no license exists or it is invalid, the app shows the <strong>LicenseVerificationScreen</strong>.</li>
+        </ul>
+        <p>
+          On the Flutter side the license error state is handled by:
+        </p>
+        <ul>
+          <li>File: <code>Flutter App/lib/presentation/splash/license_verification_screen.dart</code></li>
+          <li>It uses the support URL configured via <code>AppConfig.ownerPanelUrl</code> to open a contact page.</li>
+        </ul>
+        <div class="note">
+          <strong>Important:</strong> If the Flutter app shows a license error, first check the
+          backend license page. If the backend is not licensed, the app will not work.
+        </div>
+        <h3>6.3. Visual flow for screenshots</h3>
+        <ol class="step-list">
+          <li>Screenshot 1 – Admin Panel License page showing a “License Validated” status.</li>
+          <li>Screenshot 2 – Flutter <strong>LicenseVerificationScreen</strong> asking the user to contact support.</li>
+          <li>Screenshot 3 – Flutter home screen after the license is successfully verified.</li>
+        </ol>
+        <p>
+          Capture these three screens in your own environment and attach them to your internal or customer-facing documentation to clearly demonstrate the license flow.
+        </p>
+      </section>
+
+      <section id="app-setup">
+        <h2>Flutter App – Step 1: Install Dependencies</h2>
+        <p>
+          On your local machine follow these basic steps to run or build the Flutter app.
+        </p>
+        <ol class="step-list">
+          <li>Install the Flutter SDK and ensure the <code>flutter</code> command is added to your PATH.</li>
+          <li>Open a terminal and move into the <code>Flutter App</code> folder inside the project root:
+            <pre><code>cd "Flutter App"</code></pre>
+          </li>
+          <li>Download all dependencies:
+            <pre><code>flutter pub get</code></pre>
+          </li>
+        </ol>
+        <div class="note">
+          <strong>Tip:</strong> If you open the project in Android Studio or VS Code the Flutter
+          plugin can run “pub get” automatically, but running the command manually helps you see errors clearly.
+        </div>
+      </section>
+
+      <section id="app-config">
+        <h2>Flutter App – Step 2: Configure API & Support URLs</h2>
+        <p>
+          All network-related configuration for the Flutter app is centralized inside the <code>app_config.dart</code> file:
+        </p>
+        <p>
+          File location:
+          <code>C:\Users\10mbb\Desktop\new earning app\Flutter App\lib\app_config.dart</code>
+        </p>
+        <h3>8.1. Environment values</h3>
+        <p>
+          Important fields:
+        </p>
+        <ul>
+          <li><code>_devBaseUrl</code> – Development backend URL (admin_server).</li>
+          <li><code>_devOwnerPanelUrl</code> – Development support/license portal URL.</li>
+          <li><code>_prodBaseUrl</code> – Production backend URL.</li>
+          <li><code>_prodOwnerPanelUrl</code> – Production support/license portal URL.</li>
+          <li><code>apiBaseUrl</code> – Automatically <code>serverUrl + "/api"</code>.</li>
+        </ul>
+        <p>
+          Example configuration:
+        </p>
+        <pre><code>  static const String _devBaseUrl = 'https://your-admin-domain.com';
+  static const String _devOwnerPanelUrl = 'https://your-owner-panel.com';
+  static const String _prodBaseUrl = 'https://your-admin-domain.com';
+  static const String _prodOwnerPanelUrl = 'https://your-owner-panel.com';</code></pre>
+        <p>
+          If your backend is on a subdomain (for example: <code>https://api.yourdomain.com</code>),
+          replace the admin URLs accordingly.
+        </p>
+
+        <h3>8.2. Environment switch (dev vs prod)</h3>
+        <p>
+          The <code>AppConfig</code> class uses <code>Environment.dev</code> by default:
+        </p>
+        <pre><code>enum Environment { dev, prod }</code></pre>
+        <p>
+          In the main app entry (usually <code>main.dart</code>) you can call
+          <code>AppConfig.setEnvironment</code> to change the environment:
+        </p>
+        <pre><code>void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  AppConfig.setEnvironment(Environment.prod);
+  runApp(const MyApp());
+}</code></pre>
+        <div class="note">
+          <strong>Recommendation:</strong> Use <code>Environment.dev</code> during development, and
+          set <code>Environment.prod</code> for Play Store or production builds so that all URLs
+          match your live servers.
+        </div>
+      </section>
+
+      <section id="app-run">
+        <h2>Flutter App – Step 3: Run & Build</h2>
+        <h3>9.1. Run on emulator/device</h3>
+        <ol class="step-list">
+          <li>Connect an Android emulator or a real device.</li>
+          <li>From the project root:
+            <pre><code>cd "Flutter App"
+flutter run</code></pre>
+          </li>
+          <li>If the API base URL is correct and the backend license is verified,
+            the app will load the home screen successfully on the first run.</li>
+        </ol>
+
+        <h3>9.2. Build release APK</h3>
+        <pre><code>flutter build apk --release</code></pre>
+        <p>
+          For Play Store upload you should also build an <code>.aab</code> file:
+        </p>
+        <pre><code>flutter build appbundle --release</code></pre>
+        <p>
+          For iOS builds open the Xcode project and follow the standard Flutter iOS build steps.
+        </p>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <h3>10.1. Common backend issues</h3>
+        <ul>
+          <li><strong>500 error / blank page:</strong> Check <code>storage/logs/laravel.log</code> and ensure <code>APP_DEBUG=true</code> temporarily for debugging.</li>
+          <li><strong>Database connection failed:</strong> Check that DB credentials in <code>.env</code>
+            are correct and run <code>php artisan config:clear</code>.</li>
+          <li><strong>Class not found:</strong> After <code>composer install</code> you may need to run
+            <code>composer dump-autoload</code>.</li>
+        </ul>
+
+        <h3>10.2. License not verified</h3>
+        <ul>
+          <li>Verify that your license key is active in the purchase/license portal.</li>
+          <li>Check that the domain shown on the Admin panel License page is correct.</li>
+          <li>Ensure the server can reach the remote license API (no firewall/SSL issues).</li>
+        </ul>
+
+        <h3>10.3. Flutter app “License Verification Required” screen</h3>
+        <ul>
+          <li>Check the backend <code>/api/verify-license</code> endpoint status.</li>
+          <li>Confirm that <code>AppConfig.apiBaseUrl</code> points to the correct backend URL.</li>
+          <li>If the issue remains, use the support link in the app to contact the script author’s support team.</li>
+        </ul>
+      </section>
+
+      <section id="checklist">
+        <h2>Final Checklist – 100% Ready?</h2>
+        <p>
+          Before deploying to production, quickly walk through this checklist:
+        </p>
+        <ul>
+          <li><strong>Backend:</strong> <code>admin_server</code> is live; migrations and seeders have run successfully.</li>
+          <li><strong>Admin Login:</strong> You can log in to the Admin panel and the dashboard loads correctly.</li>
+          <li><strong>License:</strong> The License page shows a “License Validated” status.</li>
+          <li><strong>API:</strong> Basic endpoints (banners, games, settings, etc.) return JSON responses via <code>/api</code>.</li>
+          <li><strong>Flutter App:</strong> Correct base URL set; login, earning flow, and withdrawal screens all work as expected.</li>
+        </ul>
+        <p>
+          If you follow all these steps correctly, the Earnify Pro stack (admin panel and Flutter app)
+          will be fully ready for production deployment.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Earnify Pro – Professional Installation Guide</span>
+    <span>Version 1.0</span>
+  </footer>
+
+  <script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = Array.from(document.querySelectorAll('main section'));
+
+    function onScroll() {
+      const scrollPos = window.scrollY + 120;
+      let currentId = sections[0]?.id;
+
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        const top = window.scrollY + rect.top;
+        if (scrollPos >= top) {
+          currentId = section.id;
+        }
+      }
+
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href') || '';
+        if (href === '#' + currentId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
+
