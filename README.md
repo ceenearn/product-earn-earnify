@@ -18,8 +18,11 @@ Installation scripts and deployment bundles are public. The application image re
 | --- | --- | --- |
 | `product-earn-earnify` | This repository | `setup/install.sh`, the project installation entry |
 | `product-earn-earnify-panel` | Private Server repository | Server `install.sh`, versioned deployment bundles, checksums, and `release.json` |
+| `product-earn-earnify-app` | Private App repository | Signed Direct APK, Google Play APK/AAB, checksums, versioned metadata, and `app-releases.json` |
 
 Server builds publish to both their own private repository and the public channel above. Versioned bundles are uploaded before the channel's `release.json` pointer is changed. These fixed channel tags do not replace the existing app version releases or become the repository's latest release.
+
+App builds retain `v*` releases in their private repository and mirror the same published bytes into the repository-named public channel. Files from earlier versions remain available. `app-releases.json` is updated only after all files for a version are uploaded; Panel and Google Play submission read this index. Existing public `v*` releases and their download URLs are retained, but new app builds no longer create public `v*` releases. The manual unsigned iOS build remains a CI artifact, not an installable release.
 
 ## Submodule Repositories
 
