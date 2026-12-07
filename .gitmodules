@@ -6,3 +6,7 @@
 	path = src/app
 	url = git@github.com:ceenearn/product-earn-earnify-app.git
 	branch = ceen
+[submodule "backup"]
+	path = backup
+	url = git@github.com:ceenearn/product-earn-earnify-backup.git
+	branch = main
