@@ -2,6 +2,13 @@
 
 This repository hosts app release assets and references the private FayWork source, backup, and business repositories through Git submodules.
 
+## Installer Files
+
+- `setup/install.sh`: the installation entry point published to GitHub Release.
+- `test/`: this repository's test scripts; not included in installation assets.
+
+Run installer tests with `bash test/test-install.sh`.
+
 ## Install on a Server
 
 Run as root on a systemd-based Linux server:
