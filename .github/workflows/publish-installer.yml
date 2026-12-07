@@ -1,0 +1,43 @@
+name: Publish Project Installer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - setup/install.sh
+      - setup/test-install.sh
+      - .github/workflows/publish-installer.yml
+  workflow_dispatch:
+
+concurrency:
+  group: publish-project-installer
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify installer
+        run: |
+          sh -n setup/install.sh
+          bash setup/test-install.sh
+      - name: Publish stable installer entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REPOSITORY##*/}"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "$tag" --notes 'FayWork installation entry point.' --latest=false
+          fi
+          gh release upload "$tag" setup/install.sh --repo "$GITHUB_REPOSITORY" --clobber
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" -f sha="$GITHUB_SHA" -F force=true
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --latest=false

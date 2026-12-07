@@ -2,6 +2,25 @@
 
 This repository hosts app release assets and references the private FayWork source and backup repositories through Git submodules.
 
+## Install on a Server
+
+Run as root on a systemd-based Linux server:
+
+```bash
+curl -fsSL https://github.com/ceenearn/product-earn-earnify/releases/download/product-earn-earnify/install.sh | sh
+```
+
+The public installer delegates to the Server's installer. It installs the service and registers a five-minute update timer that downloads this same public entry point. On Debian/Ubuntu, missing command-line dependencies are installed automatically; when Docker is absent, its official installer is used. An existing Docker installation must provide Compose v2 with `--wait` support.
+
+Installation scripts and deployment bundles are public. The application image remains private: configure a GHCR login first, or provide a classic PAT with `read:packages` in `/etc/faywork-panel-update/registry-token` (root-owned, mode `600`). No private source-repository token is needed on the server.
+
+| Release tag in this repository | Publisher | Purpose |
+| --- | --- | --- |
+| `product-earn-earnify` | This repository | `setup/install.sh`, the project installation entry |
+| `product-earn-earnify-panel` | Private Server repository | Server `install.sh`, versioned deployment bundles, checksums, and `release.json` |
+
+Server builds publish to both their own private repository and the public channel above. Versioned bundles are uploaded before the channel's `release.json` pointer is changed. These fixed channel tags do not replace the existing app version releases or become the repository's latest release.
+
 ## Submodule Repositories
 
 | Directory | Repository | Tracking branch |
