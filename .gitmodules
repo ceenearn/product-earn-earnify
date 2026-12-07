@@ -1,0 +1,8 @@
+[submodule "src/server"]
+	path = src/server
+	url = git@github.com:ceenearn/product-earn-earnify-panel.git
+	branch = ceen
+[submodule "src/app"]
+	path = src/app
+	url = git@github.com:ceenearn/product-earn-earnify-app.git
+	branch = ceen
