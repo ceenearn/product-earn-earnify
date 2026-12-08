@@ -1,6 +1,15 @@
-# FayWork Workspace
+# FayEarn Workspace
 
-This repository hosts app release assets and references the private FayWork source, backup, and business repositories through Git submodules.
+This repository hosts app release assets and references the private FayEarn source, backup, and business repositories through Git submodules.
+
+## Product Identity
+
+- English name: **FayEarn**; Chinese name: **飞盈**.
+- Website and API: `https://fayearn.com`; localized pages: `/en` and `/zh`.
+- Android package and iOS Bundle ID: `com.ceen.fayearn`.
+- FayWork / 飞蜗 and the previous domains belong to a separate product.
+
+See [the migration record](docs/fayearn-migration.md) for deployment verification and external platform requirements. Repository names and release channel tags remain unchanged.
 
 ## Installer Files
 

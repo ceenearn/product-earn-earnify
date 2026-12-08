@@ -36,7 +36,7 @@ jobs:
           tag="${GITHUB_REPOSITORY##*/}"
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "$tag" --notes 'FayWork installation entry point.' --latest=false
+              --title "$tag" --notes 'FayEarn installation entry point.' --latest=false
           fi
           gh release upload "$tag" setup/install.sh --repo "$GITHUB_REPOSITORY" --clobber
           gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" -f sha="$GITHUB_SHA" -F force=true
