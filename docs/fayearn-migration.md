@@ -63,6 +63,20 @@
 - [公共安装入口发布](https://github.com/ceenearn/product-earn-earnify/actions/runs/47987975324)
 - [公共 App 下载渠道](https://github.com/ceenearn/product-earn-earnify/releases/tag/product-earn-earnify-app)
 
+## 独立品牌标识
+
+2026-12-08 按用户要求将图形标识一并替换，不再只改名称和图片文件名。
+
+- 采用白色 F 翼形、金色横条与青绿底色；规范源为 `src/app/assets/app_icon.png`，1024x1024 RGB PNG，无透明通道。
+- App 提交 `61a4cbb89e047a47ce25bb5623dbac65a3b17119`，覆盖 Android、iOS、Web、Windows、macOS 图标、Flutter 启动标识、iOS 原生启动图及商店图标导出。
+- Server 提交 `f0e93b0094adcdf8b839c26476930fa0eda28b8b`，官网、后台登录页、后台侧栏和 favicon 使用新标识，图片 URL 带内容哈希避免旧缓存。
+- 服务端构建 [48001074290](https://github.com/ceenearn/product-earn-earnify-panel/actions/runs/48001074290) 成功；自动更新已部署 `v1.0.61`，容器健康。
+- 线上 PNG SHA-256 为 `8949c3f119a43e7d006b2d29ec3aaf18bdf50cbb9b98abfa7571559311c1eaba`，与 App 规范源一致；线上 ICO 与仓库文件也逐字节一致。
+- 浏览器核对官网 1440px / 390px 和后台登录页桌面 / 390px，图标加载正常，没有横向溢出。后台侧栏通过模板及路由回归验证，未在浏览器登录管理账号。
+- Flutter 全量 502 项通过，其中品牌与启动专项 84 项；服务端官网及后台回归 32 项、422 个断言通过。
+- 原始生成提示词、导出方法和源图哈希记录在 `src/app/store/common/brand/source/README.md`。历史商店截图仍需重新采集，不将本次图标替换视为商店提交完成。
+- Android 构建 [48001627213](https://github.com/ceenearn/product-earn-earnify-app/actions/runs/48001627213) 正在执行，发布结果待核对。
+
 ## 外部配置
 
 `google-services.json` 中的包名修改不等于 Firebase 注册完成，须为新包名下载正式配置；iOS Firebase、推送、广告和第三方登录平台也需核对应用身份。
