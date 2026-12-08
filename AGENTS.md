@@ -1,3 +1,9 @@
+## Test layout
+
+Every project keeps all project-owned test code, test scripts, test helpers, and fixtures under its own repository-root `test/` directory. Organize subdirectories by module, platform, or test type to prevent name and path collisions. Operational directories such as `setup/`, `docker/`, `tools/`, and production source directories must not contain test implementations.
+
+Apply this separately to the workspace, `src/app`, `src/server`, `backup`, and `business`; each submodule's repository root is its project root. Test runner configuration may stay where its tool requires, but must reference the root `test/` tree. When relocating tests, update all imports, fixtures, runner configuration, commands, documentation, and CI paths, then run the affected tests and check for stale references. Keep test assets out of production installation and release bundles. Existing misplaced tests are migration debt, not a precedent for new tests.
+
 ## Agent skills
 
 ### Issue tracker
