@@ -75,7 +75,9 @@
 - 浏览器核对官网 1440px / 390px 和后台登录页桌面 / 390px，图标加载正常，没有横向溢出。后台侧栏通过模板及路由回归验证，未在浏览器登录管理账号。
 - Flutter 全量 502 项通过，其中品牌与启动专项 84 项；服务端官网及后台回归 32 项、422 个断言通过。
 - 原始生成提示词、导出方法和源图哈希记录在 `src/app/store/common/brand/source/README.md`。历史商店截图仍需重新采集，不将本次图标替换视为商店提交完成。
-- Android 构建 [48001627213](https://github.com/ceenearn/product-earn-earnify-app/actions/runs/48001627213) 正在执行，发布结果待核对。
+- Android 构建 [48001627213](https://github.com/ceenearn/product-earn-earnify-app/actions/runs/48001627213) 成功，`v1.0.58` 已发布 Google Play AAB、Google Play 测试 APK 和 Direct APK；公共与私有 Release 的三个制品大小、SHA-256 均一致。
+- 下载并解包 Direct APK，确认包名 `com.ceen.fayearn`、版本代码 `1000058`；Flutter 图标与规范源 SHA-256 一致，原生启动图标已实际打包为新标识。未安装至手机，不将制品检查表述为真机验收。
+- 本次未执行 iOS 签名构建或商店提交，未在 Panel 中自动启用新版更新。
 
 ## 外部配置
 
