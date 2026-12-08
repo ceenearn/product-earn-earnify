@@ -1,8 +1,8 @@
-# Domain Docs
+# 领域文档
 
-Use a single-context layout: root `GLOSSARY.md` and `docs/adr/`.
+采用单一上下文布局：根目录的 `GLOSSARY.md` 和 `docs/adr/`。
 
-Before domain exploration, read the glossary and relevant ADRs.
-If they are absent, proceed silently; create them only when actual terms or decisions are established.
+探索领域概念前，阅读术语表和相关架构决策记录。
+文件不存在时，直接继续，无需提示；仅在术语或决策得到明确结论后按需创建。
 
-Use the glossary's terminology. Explicitly identify conflicts with existing ADRs.
+使用术语表中的词汇。方案与已有架构决策冲突时，明确指出冲突。

@@ -1,23 +1,29 @@
-## Test layout
+# 项目规则
 
-Every development project keeps all project-owned test code, test scripts, test helpers, and fixtures under its own repository-root `test/` directory. Organize subdirectories by module, platform, or test type to prevent name and path collisions. Operational directories such as `setup/`, `docker/`, `tools/`, and production source directories must not contain test implementations.
+## 规则语言
 
-Apply this separately to the workspace, `src/app`, `src/server`, and `business`; each submodule's repository root is its project root. Test runner configuration may stay where its tool requires, but must reference the root `test/` tree. When relocating tests, update all imports, fixtures, runner configuration, commands, documentation, and CI paths, then run the affected tests and check for stale references. Keep test assets out of production installation and release bundles. Existing misplaced tests are migration debt, not a precedent for new tests.
+本仓库及开发子项目的智能代理规则，标题和自然语言说明统一使用中文。文件名、路径、命令、配置键、标签名及供工具识别的固定标记保持原样。
 
-## Backup archive
+## 测试目录规范
 
-`backup/` is an archival submodule, not a development project. Development and test-layout rules do not apply to it. Preserve its archived contents unless the user requests backup maintenance; do not add development scaffolding or agent rule files there.
+每个开发项目的所有测试代码、测试脚本、测试辅助工具及测试夹具，统一放在各自仓库根目录的 `test/` 下。按模块、平台或测试类型组织子目录，避免名称和路径冲突。`setup/`、`docker/`、`tools/` 等运维目录及生产源码目录不得包含测试实现。
 
-## Agent skills
+本规范分别适用于总仓库、`src/app`、`src/server` 和 `business`；各子模块的仓库根目录就是其项目根目录。测试运行器配置可保留在工具要求的位置，但必须引用根目录的 `test/`。迁移测试时，同步更新所有导入、测试夹具、运行器配置、命令、文档和持续集成路径，再运行受影响的测试并检查旧路径引用。测试资源不得进入生产安装包或发布包。已有的错放测试属于待迁移的历史问题，不能作为新增测试的放置依据。
 
-### Issue tracker
+## 备份归档
 
-Use this repository's GitHub Issues. Before issue operations, read `docs/agents/issue-tracker.md`.
+`backup/` 是归档子模块，不是开发项目，不适用开发和测试目录规范。除非用户要求维护备份，否则保留其归档内容，不在其中新增开发脚手架或智能代理规则文件。
 
-### Triage labels
+## 工程技能
 
-Use the five canonical triage labels. Before triaging, read `docs/agents/triage-labels.md`.
+### 任务跟踪
 
-### Domain docs
+使用本仓库的 GitHub 议题。操作议题前，阅读 `docs/agents/issue-tracker.md`。
 
-Use a single-context layout. Before exploring the domain, read `docs/agents/domain.md`.
+### 分诊标签
+
+使用五个标准分诊标签。分诊前，阅读 `docs/agents/triage-labels.md`。
+
+### 领域文档
+
+采用单一上下文布局。探索领域概念前，阅读 `docs/agents/domain.md`。
